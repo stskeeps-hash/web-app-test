@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bağlantı Yok — Bizimmekan</title>
+
+  <!-- Tailwind CSS (pinned — matches the renderer/screenshot surfaces) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          background: 'rgb(16 24 39 / <alpha-value>)',
+          foreground: 'rgb(248 250 252 / <alpha-value>)',
+          primary: { DEFAULT: 'rgb(29 102 201 / <alpha-value>)', foreground: 'rgb(255 255 255 / <alpha-value>)' },
+          secondary: { DEFAULT: 'rgb(39 54 77 / <alpha-value>)', foreground: 'rgb(248 250 252 / <alpha-value>)' },
+          accent: { DEFAULT: 'rgb(242 184 75 / <alpha-value>)', foreground: 'rgb(23 32 51 / <alpha-value>)' },
+          muted: { DEFAULT: 'rgb(28 41 59 / <alpha-value>)', foreground: 'rgb(184 196 212 / <alpha-value>)' },
+          card: { DEFAULT: 'rgb(22 34 56 / <alpha-value>)', foreground: 'rgb(248 250 252 / <alpha-value>)' },
+          border: 'rgb(51 68 94 / <alpha-value>)',
+          input: 'rgb(28 41 59 / <alpha-value>)',
+          destructive: { DEFAULT: 'rgb(214 78 91 / <alpha-value>)', foreground: 'rgb(255 255 255 / <alpha-value>)' },
+          success: { DEFAULT: 'rgb(32 152 121 / <alpha-value>)', foreground: 'rgb(255 255 255 / <alpha-value>)' },
+          chart1: 'rgb(29 102 201 / <alpha-value>)',
+          chart2: 'rgb(32 161 138 / <alpha-value>)',
+          chart3: 'rgb(242 184 75 / <alpha-value>)',
+          chart4: 'rgb(138 114 217 / <alpha-value>)',
+          chart5: 'rgb(217 106 91 / <alpha-value>)',
+          ring: 'rgb(29 102 201 / <alpha-value>)',
+        },
+        fontFamily: {
+          heading: ['var(--font-heading, Inter)', 'system-ui'],
+          body: ['var(--font-body, Inter)', 'system-ui'],
+        },
+        borderRadius: { DEFAULT: 'var(--radius, 12px)', theme: 'var(--radius, 12px)' },
+      }}
+    };
+</script>
+
+  <!-- Iconify Web Component -->
+  <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@100;200;300;400;500;600;700;800;900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap">
+
+  <!-- Design Tokens + Custom Classes -->
+  <style>
+  :root {
+    --color-background: #101827;
+    --color-foreground: #F8FAFC;
+    --color-primary: #1D66C9;
+    --color-primary-foreground: #FFFFFF;
+    --color-secondary: #27364D;
+    --color-secondary-foreground: #F8FAFC;
+    --color-accent: #F2B84B;
+    --color-accent-foreground: #172033;
+    --color-muted: #1C293B;
+    --color-muted-foreground: #B8C4D4;
+    --color-card: #162238;
+    --color-card-foreground: #F8FAFC;
+    --color-border: #33445E;
+    --color-input: #1C293B;
+    --color-destructive: #D64E5B;
+    --color-destructive-foreground: #FFFFFF;
+    --color-success: #209879;
+    --color-success-foreground: #FFFFFF;
+    --color-chart1: #1D66C9;
+    --color-chart2: #20A18A;
+    --color-chart3: #F2B84B;
+    --color-chart4: #8A72D9;
+    --color-chart5: #D96A5B;
+    --font-heading: 'Manrope', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --radius: 12px;
+  }
+
+  body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+  }
+  </style>
+</head>
+<body class="bg-background text-foreground m-0 p-0">
+  <div class="h-screen w-screen overflow-hidden">
+    <div class="min-h-screen w-full bg-background text-foreground font-body relative flex flex-col">
+      <div class="absolute inset-x-0 top-0 h-16 bg-background"></div>
+
+      <header class="relative z-10 flex items-center px-4 pt-12">
+    
+      </header>
+
+      <main class="flex flex-1 items-center justify-center px-7 pb-24">
+        <section class="flex w-full max-w-xs flex-col items-center rounded-theme bg-card px-6 py-8 text-center shadow-[0_8px_30px_rgba(0,0,0,0.16)]">
+          <div class="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-muted text-muted-foreground">
+            <iconify-icon icon="lucide:wifi-off" class="text-3xl"></iconify-icon>
+          </div>
+
+          <h1 class="font-heading text-xl font-semibold tracking-tight text-card-foreground">
+            İnternet bağlantın yok
+          </h1>
+
+          <p class="mt-3 text-sm leading-6 text-muted-foreground">
+            Bağlantını kontrol edip tekrar dene.
+          </p>
+
+          <button class="mt-7 flex h-12 w-full items-center justify-center gap-2 rounded-theme bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm">
+            <iconify-icon icon="lucide:rotate-cw" class="text-lg"></iconify-icon>
+            Tekrar Dene
+          </button>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    // Icon self-healing: a missing icon name renders as INVISIBLE empty space
+    // (iconify-icon fails silently). Its `status` property ('rendered' |
+    // 'loading' | 'failed') lets us swap failures to a neutral glyph.
+    (function() {
+      var els = document.querySelectorAll('iconify-icon');
+      for (var i = 0; i < els.length; i++) (function(el) {
+        var tries = 0;
+        (function check() {
+          var s = el.status;
+          if (s === 'failed') el.setAttribute('icon', 'lucide:circle');
+          else if (s !== 'rendered' && tries++ < 40) setTimeout(check, 250);
+        })();
+      })(els[i]);
+    })();
+  </script>
+</body>
+</html>
