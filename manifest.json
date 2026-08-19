@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Test Uygulamasi",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "stskeeps-hash.github",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "description": "Web test uygulamasi"
+}
